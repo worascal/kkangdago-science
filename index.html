@@ -503,6 +503,37 @@ td+td{border:0}
 @media (max-width:560px){.guide-grid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.stats.four{grid-template-columns:1fr 1fr}.type-input{font-size:18px;height:58px}}
 
 body.science{--accent:#16a34a;--soft:#dcfce7;--banner:linear-gradient(110deg,#bbf7d0,#86efac)}
+
+/* 긴 문장 줄바꿈/폰트 자동 조정 (2026-12-26) */
+.q-card{overflow:visible}
+.q-text{overflow-wrap:break-word;word-break:keep-all;white-space:pre-wrap;max-width:100%}
+.q-text.long{font-size:clamp(22px,5.2vw,32px);line-height:1.42}
+.q-text.xlong{font-size:clamp(19px,4.6vw,27px);line-height:1.5}
+.q-text.xxlong{font-size:clamp(17px,4.2vw,23px);line-height:1.58}
+.math .q-text.long{font-size:clamp(21px,5vw,29px);line-height:1.42}
+.math .q-text.xlong{font-size:clamp(18px,4.5vw,25px);line-height:1.5}
+.math .q-text.xxlong{font-size:clamp(16px,4.1vw,21px);line-height:1.58}
+.q-sub{overflow-wrap:break-word;word-break:keep-all;white-space:pre-wrap}
+.choice{white-space:normal;height:auto;min-height:56px;line-height:1.45;overflow-wrap:break-word;word-break:keep-all}
+.choice>span{min-width:0;overflow-wrap:break-word}
+.choice.long-text{font-size:16px;padding:14px 12px}
+.choice.xlong-text{font-size:14.5px;padding:12px 11px;line-height:1.52}
+.type-target{white-space:pre-wrap;overflow-wrap:break-word;word-break:keep-all;max-width:100%}
+.type-target.long{font-size:clamp(20px,4.8vw,28px);line-height:1.6}
+.type-target.xlong{font-size:clamp(17px,4.3vw,23px);line-height:1.65}
+.feedback .msg,.feedback .detail,.hint-text,.best-banner,.level-title,.unit span{overflow-wrap:break-word;word-break:keep-all}
+.unit span{min-width:0}
+.termHead{gap:6px 10px;flex-wrap:wrap}
+.termHead b{min-width:0;overflow-wrap:break-word;word-break:keep-all}
+.learn{white-space:nowrap}
+/* 구분 머리글/배지 과목 색 (2026-12-26) */
+tbody th{background:var(--accent);color:#fff}
+.termHead{background:var(--soft);color:var(--ink)}
+.grade-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px;margin-right:6px;font-size:14px}
+thead th{background:var(--soft);color:var(--ink)}
+thead tr:first-child th{background:var(--banner)}
+thead tr:first-child th:first-child{background:var(--accent);color:#fff}
+@media(max-width:800px){tbody th{background:var(--accent);color:#fff}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2869718539906266" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"초등 과학 퀴즈 | 학년별 과학 단원 복습 – 깡다고","url":"https://science.kkangdago.com/","description":"초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 단원에 맞춘 무료 과학 게임. 동식물·물질·지구와 우주·전기까지, 시간제한과 10연속 정답 도전으로 재미있게 복습하세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"깡다고","url":"https://www.kkangdago.com/"}}</script>
@@ -1102,7 +1133,7 @@ function renderLevels(){
   grades.forEach(function(g){
     html+='<tbody><tr><th scope="row">'+g.name+'</th>';
     g.terms.forEach(function(l,ti){
-      html+='<td colspan="2"><div class="termHead"><b>'+(ti+1)+'학기</b>'
+      html+='<td colspan="2"><div class="termHead"><b><span class="grade-badge">'+(ti+1)+'학기</span></b>'
         +'<a class="learn" href="#guide-'+l.id+'">학습 상세 안내 →</a></div>';
 
       kkUnitsOf(l).forEach(function(u,ui){
@@ -1186,7 +1217,7 @@ function nextProblem(){
   $("qLabel").textContent=p.label;
   var qt=$("qText");
   qt.textContent=p.text;
-  qt.className="q-text"+(p.text.length>26?" long":"");
+  qt.className="q-text"+(p.text.length>95?" xxlong":p.text.length>55?" xlong":p.text.length>26?" long":"");
   $("qSub").textContent=p.sub||"";
   $("fbMsg").textContent=""; $("fbMsg").className="msg";
   $("fbDetail").innerHTML=""; $("fbAction").innerHTML="";
