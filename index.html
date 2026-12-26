@@ -545,6 +545,7 @@ thead tr:first-child th:first-child{background:var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.kk-logo .identity>svg{color:#80adff}}
 @media(max-width:760px){.kk-logo .identity{font-size:22px}.kk-badge{display:none}}
 
+.q-prompt{color:var(--sub);font-size:15px;font-weight:700;margin-top:6px;line-height:1.5;overflow-wrap:break-word;word-break:keep-all;white-space:pre-wrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2869718539906266" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"초등 과학 퀴즈 | 학년별 과학 단원 복습 – 깡다고","url":"https://science.kkangdago.com/","description":"초등학교 1학년 1학기부터 6학년 2학기까지, 학기별 교과 단원에 맞춘 무료 과학 게임. 동식물·물질·지구와 우주·전기까지, 시간제한과 10연속 정답 도전으로 재미있게 복습하세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"깡다고","url":"https://www.kkangdago.com/"}}</script>
@@ -623,6 +624,7 @@ thead tr:first-child th:first-child{background:var(--accent);color:#fff}
 
     <div class="q-card" id="qCard">
       <span class="q-label" id="qLabel">문제</span>
+      <div class="q-prompt" id="qPrompt" style="display:none"></div>
       <div class="q-text" id="qText">문제를 불러오는 중이에요</div>
       <div class="q-sub" id="qSub"></div>
     </div>
@@ -1230,10 +1232,14 @@ function nextProblem(){
   state.current=p;
   state.locked=false;
   $("qLabel").textContent=p.label;
+  var kkSwap=p.sub && p.text==="다음 설명에 해당하는 것은?";
+  var kkMain=kkSwap?p.sub:p.text;
+  var qp=$("qPrompt");
+  if(qp){ qp.textContent=kkSwap?p.text:""; qp.style.display=kkSwap?"":"none"; }
   var qt=$("qText");
-  qt.textContent=p.text;
-  qt.className="q-text"+(p.text.length>95?" xxlong":p.text.length>55?" xlong":p.text.length>26?" long":"");
-  $("qSub").textContent=p.sub||"";
+  qt.textContent=kkMain;
+  qt.className="q-text"+(kkMain.length>95?" xxlong":kkMain.length>55?" xlong":kkMain.length>26?" long":"");
+  $("qSub").textContent=kkSwap?"":(p.sub||"");
   $("fbMsg").textContent=""; $("fbMsg").className="msg";
   $("fbDetail").innerHTML=""; $("fbAction").innerHTML="";
   $("hintText").textContent=""; $("hintBtn").style.display="";
