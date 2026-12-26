@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- kkangdago-meme-text-v1 -->
 <html lang="ko">
 <head>
 <meta name="naver-site-verification" content="a6911807dcfa901b83ce5915feec8b1146711069" />
@@ -219,6 +220,7 @@
   }
   .celebrate .trophy{font-size:60px; line-height:1}
   .celebrate h2{font-family:"Jua",sans-serif; font-weight:400; font-size:34px; margin:12px 0 8px}
+  .celebrate .meme-big{font-family:"Jua",sans-serif; font-size:48px; line-height:1.15; color:var(--accent,var(--coral)); margin:10px 0 0}
   .celebrate p{color:var(--sub); font-weight:600; line-height:1.65; margin:0 0 20px}
   .celebrate .row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
   .celebrate button{border-radius:16px; padding:12px 22px; font-family:"Jua",sans-serif; font-size:19px; border:0}
@@ -660,6 +662,7 @@ thead tr:first-child th:first-child{background:var(--accent);color:#fff}
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
   <div class="celebrate">
     <div class="trophy" aria-hidden="true">🏆</div>
+    <div class="meme-big">줴줴이야~</div>
     <h2 id="celebTitle">10연속 성공!</h2>
     <p id="celebText"></p>
     <div class="row">
@@ -1470,7 +1473,7 @@ function onWrong(timeout){
   updateStats();
   soundBad();
   var card=$("qCard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-  $("fbMsg").textContent=timeout?"시간이 다 됐어요":"아쉬워요";
+  $("fbMsg").textContent=timeout?"시간이 다 됐어요 줴줴이야~ L을 가져가~~":"아쉬워요 줴줴이야~ L을 가져가~~";
   $("fbMsg").className="msg bad";
   $("fbDetail").innerHTML="정답은 <b>"+state.current.correct+"</b>이에요. 연속 기록은 처음부터 다시 시작해요."+
     (state.current.exp?"<br />"+state.current.exp:"");
