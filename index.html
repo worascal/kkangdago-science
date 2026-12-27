@@ -1591,6 +1591,26 @@ function kkChallenge(){
 function kkUnit(){ return state.unitName||"전체"; }
 function kkEsc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function kkRankKey(){ return state.level?KK_SUBJECT+"|"+state.level.id+"|"+kkUnit():""; }
+/* 최고점수 기준 (2026-12-27, 수학과 동일): 내 학년 기록으로 본다.
+   자기 학년 단원은 "이 단원 1위", 다른 학년 단원(연습/도전)은 "내 학년 기록 중 최고".
+   학년 미설정이면 단원 학년 기준. 공식 순위(fetchRank)는 자기 학년만이라 그대로 둔다. */
+function kkGradeName(g){ return g===7?"성인":g+"학년"; }
+function kkLevelGradeForId(id){
+  var lv=(typeof LEVELS!=="undefined")?LEVELS.filter(function(l){ return l.id===id; })[0]:null;
+  return lv?(lv.grade||parseInt(lv.id,10)||0):(parseInt(id,10)||0);
+}
+function kkTopGradeForId(id){ var mine=kkGrade(); return mine?mine:kkLevelGradeForId(id); }
+function kkTopLabelForId(id){
+  var mine=kkGrade(), lg=kkLevelGradeForId(id);
+  if(mine&&lg&&mine!==lg) return kkGradeName(mine)+" 기록 중 최고";
+  return kkUnit()==="전체"?"이 단계 1위":"이 단원 1위";
+}
+function kkUnitTopLabelForId(id){
+  var mine=kkGrade(), lg=kkLevelGradeForId(id);
+  return (mine&&lg&&mine!==lg)?kkGradeName(mine)+" 최고":"1위";
+}
+function kkTopFilterForId(id){ var g=kkTopGradeForId(id); return g?"&player_grade=eq."+g:""; }
+function kkTopKey(){ return state.level?kkRankKey()+"|g"+kkTopGradeForId(state.level.id):""; }
 function sbFetch(path,opts){
   opts=opts||{};
   opts.headers=Object.assign({apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},opts.headers||{});
@@ -1616,10 +1636,16 @@ function renderBanner(){
   var nickLine=nick?'<div class="nick-line">👤 내 닉네임: <b>'+kkEsc(nick)+'</b> 님 · <button type="button" class="rank-btn" onclick="askNickname(true)">닉네임 바꾸기</button></div>':"";
   var line1="🏆 내 최고점수 <b>"+fmt(best)+"점</b>";
   var topLine="";
-  if(state.topLoaded&&state.topKey===kkRankKey()){
-    var unitWord=kkUnit()==="전체"?"이 단계":"이 단원";
-    topLine=state.top?'<div class="rank-line top-line">🥇 '+unitWord+' 1위 <b>'+fmt(state.top.score)+'점</b> ('+kkEsc(state.top.nickname)+')</div>'
-      :'<div class="rank-line top-line">🥇 '+unitWord+' 1위 기록 없음</div>';
+  if(state.level){
+    var topLabel=kkTopLabelForId(state.level.id);
+    if(state.topLoaded&&state.topKey===kkTopKey()&&!state.topError){
+      topLine=state.top?'<div class="rank-line top-line">👑 '+topLabel+' <b>'+fmt(state.top.score)+'점</b> ('+kkEsc(state.top.nickname)+')</div>'
+        :'<div class="rank-line top-line">👑 '+topLabel+' 기록 없음</div>';
+    }else if(state.topLoaded&&state.topKey===kkTopKey()&&state.topError){
+      topLine='<div class="rank-line top-line">👑 '+topLabel+' 불러오지 못했어요</div>';
+    }else{
+      topLine='<div class="rank-line top-line">👑 '+topLabel+' 불러오는 중…</div>';
+    }
   }
   var line2="";
   if(kkPractice()){
@@ -1647,18 +1673,26 @@ function kkBaseFilter(){
 }
 function fetchTop(){
   if(!state.level) return Promise.resolve();
-  var key=kkRankKey();
-  if(state.topLoaded&&state.topKey===key) return Promise.resolve();
+  var key=kkTopKey();
+  if(state.topLoaded&&state.topKey===key&&!state.topError) return Promise.resolve();
   if(state.topLoadingKey===key) return Promise.resolve();
   state.topLoadingKey=key;
-  return sbFetch("scores?select=nickname,score&"+kkBaseFilter()+"&order=score.desc&limit=1")
+  var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(state.level.id)
+    +"&unit=eq."+encodeURIComponent(kkUnit())+kkTopFilterForId(state.level.id);
+  return sbFetch("scores?select=nickname,score&"+base+"&order=score.desc&limit=1")
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(state.topLoadingKey===key) state.topLoadingKey="";
-      if(rows==null||kkRankKey()!==key) return;
-      state.top=rows[0]||null; state.topKey=key; state.topLoaded=true;
+      if(kkTopKey()!==key) return;
+      if(rows==null){ state.top=null; state.topKey=key; state.topLoaded=true; state.topError=true; renderBanner(); return; }
+      state.top=rows[0]||null; state.topKey=key; state.topLoaded=true; state.topError=false;
       renderBanner();
-    }).catch(function(){ if(state.topLoadingKey===key) state.topLoadingKey=""; });
+    }).catch(function(){
+      if(state.topLoadingKey===key) state.topLoadingKey="";
+      if(kkTopKey()!==key) return;
+      state.top=null; state.topKey=key; state.topLoaded=true; state.topError=true;
+      renderBanner();
+    });
 }
 var kkUnitTops=null;
 function kkUnitBestText(levelId,unit){
@@ -1667,7 +1701,7 @@ function kkUnitBestText(levelId,unit){
   var top=kkUnitTops?kkUnitTops[levelId+"|"+unit]:null;
   var parts=[];
   if(my>0) parts.push("🏆 내 최고 "+fmt(my)+"점");
-  if(top) parts.push("🥇 1위 "+fmt(top.score)+"점");
+  if(top) parts.push("🥇 "+kkUnitTopLabelForId(levelId)+" "+fmt(top.score)+"점");
   return parts.join(" · ");
 }
 function kkPaintUnitBests(){
@@ -1682,12 +1716,9 @@ function kkFetchUnitTops(){
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(!rows) return;
-      var levelOf={};
-      if(typeof LEVELS!=="undefined") LEVELS.forEach(function(l){ levelOf[l.id]=l; });
       var tops={};
       rows.forEach(function(row){
-        var r=kkGradeRangeFor(levelOf[row.level]);
-        if(r&&(row.player_grade<r[0]||row.player_grade>r[1])) return;
+        if(row.player_grade!==kkTopGradeForId(row.level)) return;
         var k=row.level+"|"+row.unit;
         if(!tops[k]) tops[k]=row;
       });
@@ -1736,7 +1767,7 @@ function submitScore(){
     method:"POST",
     headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
     body:JSON.stringify(row)
-  }).then(function(){ state.topLoaded=false; kkFetchUnitTops(); return fetchRank(); }).catch(function(){});
+  }).then(function(){ state.topLoaded=false; state.topError=false; kkFetchUnitTops(); return fetchRank(); }).catch(function(){});
 }
 function syncRank(){
   if(!state.level) return;
@@ -1801,6 +1832,9 @@ function askNickname(manual,context){
         if(r.status===409){ err.textContent="이미 쓰는 이름이에요. 다른 이름으로 정해주세요."; return; }
         kkStoreSet("kk-nickname",name); kkStoreSet("kk-grade",String(selGrade));
         close();
+        state.top=null; state.topKey=""; state.topLoaded=false; state.topError=false; state.topLoadingKey="";
+        kkUnitTops=null; kkDecorateUnits();
+        if(state.level) fetchTop();
         if(state.bestScore>0) submitScore(); else renderBanner();
       })
       .catch(function(){ err.textContent="연결이 안 돼요. 잠시 뒤 다시 해주세요."; });
@@ -1851,7 +1885,7 @@ var kkFromHistory=false;
     state.bestKey="kk-best-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
     try{ state.bestScore=Number(localStorage.getItem(state.bestKey))||0; }catch(e){ state.bestScore=0; }
     state.rank=null; state.rankKey="";
-    state.top=null; state.topKey=""; state.topLoaded=false; state.topLoadingKey="";
+    state.top=null; state.topKey=""; state.topLoaded=false; state.topError=false; state.topLoadingKey="";
     updateStats();
     syncRank();
   };
