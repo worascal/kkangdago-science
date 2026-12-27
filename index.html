@@ -648,12 +648,12 @@ body{background-color:#fffaf1}
 
   <!-- ===== level select ===== -->
   <section id="home">
-    <div class="intro"><img alt="" src="https://www.kkangdago.com/assets/home/subject-5.webp"><span class="eyebrow">초등 1~6학년</span><h1>과학 퀴즈</h1><p>교과 단원 복습 10문제 한 판, 100점 만점에 도전해요!</p></div>
+    <div class="intro"><img alt="" src="https://www.kkangdago.com/assets/home/subject-5.webp"><span class="eyebrow">초등 1~6학년</span><h1>과학 퀴즈</h1><p>교과 단원 복습 10문제 한 판, 속도·연속 보너스로 고득점에 도전해요!</p></div>
 <div class="pick"><h2>학년별 <em>커리큘럼</em></h2></div>
 <div id="levels"></div>
 <div class="rules">
         <span class="rule"><span class="dot"></span>한 문제 30~45초</span>
-        <span class="rule"><span class="dot"></span>10문제 풀면 한 판 완료 · 100점 만점</span>
+        <span class="rule"><span class="dot"></span>10문제 한 판 · 속도·연속 보너스</span>
         <span class="rule"><span class="dot"></span>틀려도 계속 이어져요</span>
       </div>
 
@@ -1521,13 +1521,13 @@ function onCorrect(){
   state.streak++;
   if(window.kkCoinEarn)window.kkCoinEarn(1+(state.streak%3===0?2:0)+(state.total>=10&&state.correct>=10?10:0));
   state.bestStreak=Math.max(state.bestStreak,state.streak);
-  var gained=10; var extra=state.streak%3===0?" 3연속 보너스 코인 +2개!":"";
+  var ratio=state.timeLimit===0?0:Math.max(0,Math.min(1,(state.deadline-Date.now())/((state.effLimit||state.timeLimit)*1000)));var speedBonus=Math.round(900*ratio*ratio);var streakBonus=(state.streak-1)*10;var gained=100+speedBonus+streakBonus;/*kk-bigscore*/ var extra=state.streak%3===0?" 3연속 보너스 코인 +2개!":"";if(state.streak%3===0&&state.streak<10){gained+=50;extra+=" 3연속 보너스 +50점!";}
   state.score+=gained;
   updateStats();
   soundGood();
   var card=$("qCard"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
   var praise=pick(["정답이에요!","맞혔어요!","완벽해요!","그렇죠!","멋져요!"]);
-  $("fbMsg").textContent=praise+" +10점 · 지금 "+state.score+"점 / 100점";
+  $("fbMsg").textContent=praise+" +"+gained+"점 (기본 100 + 속도 보너스 "+speedBonus+(streakBonus?" + 연속 "+streakBonus:"")+") · 지금 "+state.score+"점";
   $("fbMsg").className="msg good";
   $("fbDetail").innerHTML=state.total>=10?"10문제 완료!":("연속 <b>"+state.streak+"문제</b>째 맞히는 중이에요."+extra)+
     (state.current.exp?"<br />"+state.current.exp:"");
@@ -1557,7 +1557,7 @@ function onTimeout(){
 }
 function celebrate(){
   soundWin();
-  $("celebText").innerHTML=state.level.id+" 단계 10문제 중 <b>"+state.correct+"문제</b> 맞혔어요.<br />점수는 <b>"+state.score+"점</b> / 100점이에요.";
+  $("celebText").innerHTML=state.level.id+" 단계 10문제 중 <b>"+state.correct+"문제</b> 맞혔어요.<br />점수는 <b>"+state.score+"점</b>이에요.";
   $("overlay").classList.add("on");
   var colors=["#ff6b5e","#ffc93c","#2ec4a6","#3a86ff","#e5488c"];
   for(var i=0;i<60;i++){
@@ -1746,7 +1746,7 @@ function fetchTop(){
   state.topLoadingKey=key;
   var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(state.level.id)
     +"&unit=eq."+encodeURIComponent(kkUnit())+kkTopFilterForId(state.level.id);
-  return sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc,updated_at.asc&limit=1")
+  return sbFetch("scores?select=nickname,score&"+base+"&order=score.desc,streak.desc,updated_at.asc&limit=1")
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(state.topLoadingKey===key) state.topLoadingKey="";
@@ -1764,7 +1764,7 @@ function fetchTop(){
 var kkUnitTops=null;
 function kkUnitBestText(levelId,unit){
   var my=0;
-  try{ my=Number(localStorage.getItem("kk-best100-"+KK_SUBJECT+"-"+levelId+"-"+unit))||0; }catch(e){}
+  try{ my=Number(localStorage.getItem("kk-best-"+KK_SUBJECT+"-"+levelId+"-"+unit))||0; }catch(e){}
   var top=kkUnitTops?kkUnitTops[levelId+"|"+unit]:null;
   var parts=[];
   if(my>0) parts.push("🏆 내 최고 "+fmt(my)+"점");
@@ -1779,7 +1779,7 @@ function kkPaintUnitBests(){
   });
 }
 function kkFetchUnitTops(){
-  return sbFetch("scores?select=level,unit,nickname,score,player_grade&subject=eq."+KK_SUBJECT+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc&limit=1000")
+  return sbFetch("scores?select=level,unit,nickname,score,player_grade&subject=eq."+KK_SUBJECT+"&order=score.desc,streak.desc&limit=1000")
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(!rows) return;
@@ -1812,9 +1812,9 @@ function fetchRank(){
   var key=kkRankKey();
   var base=kkBaseFilter();
   return Promise.all([
-    sbCount(base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore),
+    sbCount(base+"&score=gt."+state.bestScore),
     sbCount(base),
-    sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore+"&order=score.asc&limit=1")
+    sbFetch("scores?select=nickname,score&"+base+"&score=gt."+state.bestScore+"&order=score.asc&limit=1")
       .then(function(res){ return res.ok?res.json():[]; })
   ]).then(function(res){
     if(kkRankKey()!==key) return;
@@ -1949,7 +1949,7 @@ var kkFromHistory=false;
     if(!kkFromHistory) history.pushState({kkGame:true,level:id,unit:unit?(unit.name||unit):""},"","#"+id);
     kkFromHistory=false;
     origStart(id,unit);
-    state.bestKey="kk-best100-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
+    state.bestKey="kk-best-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
     try{ state.bestScore=Number(localStorage.getItem(state.bestKey))||0; }catch(e){ state.bestScore=0; }
     state.rank=null; state.rankKey="";
     state.top=null; state.topKey=""; state.topLoaded=false; state.topError=false; state.topLoadingKey="";
@@ -2267,6 +2267,6 @@ body.kk-scroll-lock{overflow:hidden!important;overscroll-behavior:none;position:
 </script>
 <style>
 </style>
-<!-- kk-score100 2026-12-27: 10문제 한 판 100점 만점 -->
+<!-- kk-bigscore 2026-12-27: 10문제 한 판, 속도+연속 보너스 큰 점수 -->
 </body>
 </html>
