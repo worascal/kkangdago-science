@@ -18,9 +18,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#fffaf1" />
-<script>/* kk-time-theme 2026-12-27: 07~19시 라이트, 그 외 다크 (기기 다크모드 무관, 로컬 시각 기준) */
-(function(){var L='#fffaf1',D='#141b2c';function apply(){var h=new Date().getHours(),t=(h>=7&&h<19)?'light':'dark',d=document.documentElement;if(d.getAttribute('data-kk-theme')!==t)d.setAttribute('data-kk-theme',t);d.style.colorScheme=t;d.style.backgroundColor=(t==='dark'?D:L);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',t==='dark'?D:L);}apply();setInterval(apply,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)apply();});})();
-</script>
 <title>초등 과학 퀴즈 | 학년별 과학 게임 – 깡다고</title>
 <meta name="description" content="초등 1~6학년 학기별 과학 퀴즈예요. 동식물·물질·지구와 우주·전기 단원을 무료 과학 게임으로 복습하고 랭킹에 도전하세요." />
 <link rel="canonical" href="https://science.kkangdago.com/" />
@@ -40,11 +37,6 @@
     --good:#1a9e6b; --bad:#e5484d; --shadow:0 6px 0 rgba(34,48,74,.12);
     --grid:rgba(58,134,255,.07);
   }
-  /* kk-time-theme: 기존 기기 다크 규칙을 시간 기준 밤 테마로 변환 */
-html[data-kk-theme="dark"]{
-      --bg:#141b2c; --paper:#1d2740; --ink:#eef2fb; --sub:#a9b6cf; --line:#31405f;
-      --navy:#9db9ea; --shadow:0 6px 0 rgba(0,0,0,.35); --grid:rgba(140,175,255,.06);
-    }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{
@@ -118,7 +110,6 @@ html[data-kk-theme="dark"]{
     font-size:13.5px; font-weight:800; color:var(--sub); min-height:36px;
   }
   .timer-seg button.sel{background:var(--navy); color:#fff}
-  html[data-kk-theme="dark"] .timer-seg button.sel{color:#141b2c}
   .sound-btn{
     background:var(--paper); border:2px solid var(--line); border-radius:999px;
     width:44px; height:44px; font-size:18px; display:grid; place-items:center; padding:0;
@@ -202,7 +193,6 @@ html[data-kk-theme="dark"]{
     margin-top:12px; border:0; border-radius:16px; padding:12px 34px;
     background:var(--navy); color:#fff; font-family:"Jua",sans-serif; font-size:20px;
   }
-  html[data-kk-theme="dark"] .next-btn{color:#141b2c}
   .hint-btn{
     background:none; border:0; color:var(--sub); font-size:14px; font-weight:800;
     text-decoration:underline; text-underline-offset:3px; padding:8px 12px;
@@ -558,7 +548,6 @@ thead tr:first-child th:first-child{background:var(--accent);color:#fff}
 .kk-logo .identity b{font-weight:inherit;display:block}
 .kk-logo .identity b svg{display:block;width:2.86em;margin:.025em auto 0}
 .kk-badge{background:#ffda4b;color:#091d51;border-radius:40px;padding:6px 14px;font-family:Jua,'Pretendard Variable',sans-serif;font-size:17px;white-space:nowrap}
-html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
 @media(max-width:760px){.kk-logo .identity{font-size:22px}.kk-badge{display:none}}
 
 .q-prompt{color:var(--sub);font-size:15px;font-weight:700;margin-top:6px;line-height:1.5;overflow-wrap:break-word;word-break:keep-all;white-space:pre-wrap}
@@ -643,6 +632,11 @@ html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
  ]
 }
 </script>
+<style>/* kk-light-cream 2026-12-27: 시간대별 다크모드 취소, 항상 밝은 크림 배경 */
+:root{color-scheme:light;--bg:#fffaf1}
+html{background:#fffaf1}
+body{background-color:#fffaf1}
+</style>
 </head>
 <body class="science">
 <header><div class="bar"><a class="brand kk-logo" href="https://www.kkangdago.com/" aria-label="깡다고 홈"><span class="identity" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 122" fill="currentColor" aria-hidden="true">
@@ -654,13 +648,13 @@ html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
 
   <!-- ===== level select ===== -->
   <section id="home">
-    <div class="intro"><img alt="" src="https://www.kkangdago.com/assets/home/subject-5.webp"><span class="eyebrow">초등 1~6학년</span><h1>과학 퀴즈</h1><p>교과 단원 복습 10문제 연속 정답에 도전해요!</p></div>
+    <div class="intro"><img alt="" src="https://www.kkangdago.com/assets/home/subject-5.webp"><span class="eyebrow">초등 1~6학년</span><h1>과학 퀴즈</h1><p>교과 단원 복습 10문제 한 판, 100점 만점에 도전해요!</p></div>
 <div class="pick"><h2>학년별 <em>커리큘럼</em></h2></div>
 <div id="levels"></div>
 <div class="rules">
         <span class="rule"><span class="dot"></span>한 문제 30~45초</span>
-        <span class="rule"><span class="dot"></span>10문제 연속 맞히면 성공</span>
-        <span class="rule"><span class="dot"></span>틀리면 연속 기록 초기화</span>
+        <span class="rule"><span class="dot"></span>10문제 풀면 한 판 완료 · 100점 만점</span>
+        <span class="rule"><span class="dot"></span>틀려도 계속 이어져요</span>
       </div>
 
     <section class="guide">
@@ -674,7 +668,7 @@ html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
         </div>
         <div class="tip">
           <h3>짧게, 매일</h3>
-          <p>한 번에 오래 외우는 것보다 하루 10문제씩 꾸준히 푸는 쪽이 용어가 잘 쌓여요. 10연속 도전이 딱 그 분량이에요.</p>
+          <p>한 번에 오래 외우는 것보다 하루 10문제씩 꾸준히 푸는 쪽이 용어가 잘 쌓여요. 10문제 한 판이 딱 그 분량이에요.</p>
         </div>
         <div class="tip">
           <h3>틀린 용어는 해설로</h3>
@@ -702,7 +696,7 @@ html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
     <div class="stats">
       <div class="stat"><div class="k">점수</div><div class="v" id="scoreV">0</div></div>
       <div class="stat">
-        <div class="k">연속 정답 <span id="streakV">0</span> / 10</div>
+        <div class="k">푼 문제 <span id="streakV">0</span> / 10</div>
         <div class="streak-dots" id="streakDots"></div>
       </div>
       <div class="stat"><div class="k">맞힌 문제</div><div class="v" id="correctV">0</div></div>
@@ -736,7 +730,7 @@ html[data-kk-theme="dark"] .kk-logo .identity>svg{color:#80adff}
   <div class="celebrate">
     <div class="trophy" aria-hidden="true">🏆</div>
     <div class="meme-big">줴줴이야~</div>
-    <h2 id="celebTitle">10연속 성공!</h2>
+    <h2 id="celebTitle">한 판 완료!</h2>
     <p id="celebText"></p>
     <div class="row">
       <button class="again" id="againBtn" type="button">계속 도전하기</button>
@@ -1044,7 +1038,7 @@ var LEVELS=[
       ["은하수","밤하늘에 띠처럼 보이는 수많은 별 모임"],
       ["지구","우리가 살고 있는 행성"],
       ["금성","새벽이나 저녁 하늘에서 밝게 보이는 행성"],
-      ["태양","태양계 중심에서 빛과 열을 내는 별"],
+      ["태양","낮에 하늘에서 빛과 열을 내는 별"],
     ]},
   ],
   items:[
@@ -1126,7 +1120,7 @@ var LEVELS=[
       ["속력","물체가 얼마나 빠른지 나타내는 것"],
       ["운동","물체의 위치가 시간에 따라 변하는 것"],
       ["이동 거리","물체가 움직인 거리"],
-      ["걸린 시간","물체가 움직이는 데 걸린 시간"],
+      ["걸린 시간","움직임을 시작한 때부터 마칠 때까지의 시간"],
       ["위치","기준을 정해 나타낸 물체가 있는 곳"],
       ["방향","물체가 움직여 가는 쪽"],
       ["정지","물체의 위치가 변하지 않는 상태"],
@@ -1135,10 +1129,10 @@ var LEVELS=[
       ["산성 용액","신맛이 나고 푸른 리트머스 종이를 붉게 바꾸는 용액"],
       ["염기성 용액","붉은 리트머스 종이를 푸르게 바꾸는 용액"],
       ["리트머스 종이","용액의 성질을 알아보는 종이"],
-      ["지시약","리트머스 종이, 양배추 지시약처럼 용액의 성질에 따라 색이 변하는 물질을 통틀어 이르는 말"],
+      ["지시약","리트머스 종이처럼 용액의 성질에 따라 색이 변하는 물질을 통틀어 이르는 말"],
       ["중화","산성과 염기성이 만나 성질이 약해지는 것"],
       ["중성 용액","산성도 염기성도 아닌 용액"],
-      ["양배추 지시약","보라색 양배추즙으로 만든 지시약"],
+      ["양배추 지시약","보라색 양배추즙으로 만들어 용액의 성질을 알아보는 물질"],
     ]},
   ],
   items:[
@@ -1399,7 +1393,7 @@ function goHome(){
 }
 function updateStats(){
   $("scoreV").textContent=fmt(state.score);
-  $("streakV").textContent=state.streak;
+  $("streakV").textContent=state.total;
   $("correctV").textContent=state.correct;
   var stars="";
   for(var i=0;i<10;i++) stars+='<span class="star'+(i<state.streak?" fill":"")+'">★</span>';
@@ -1437,7 +1431,7 @@ function nextProblem(){
   state.lastText=p.text+"|"+p.sub;
   state.current=p;
   state.locked=false;
-  $("qLabel").textContent=p.label;
+  $("qLabel").textContent=(p.correct&&p.correct.length>=2&&p.label.indexOf(p.correct)>=0)?"문제":p.label;
   var kkSwap=p.sub && p.text==="다음 설명에 해당하는 것은?";
   var kkMain=kkSwap?p.sub:p.text;
   var qp=$("qPrompt");
@@ -1525,25 +1519,20 @@ function markChoices(clickedBtn){
 function onCorrect(){
   state.correct++;
   state.streak++;
-  if(window.kkCoinEarn)window.kkCoinEarn(1+(state.streak%3===0?2:0)+(state.streak>=10?10:0));
+  if(window.kkCoinEarn)window.kkCoinEarn(1+(state.streak%3===0?2:0)+(state.total>=10&&state.correct>=10?10:0));
   state.bestStreak=Math.max(state.bestStreak,state.streak);
-  var ratio=state.timeLimit===0?0:Math.max(0,Math.min(1,(state.deadline-Date.now())/(state.timeLimit*1000)));
-  var speedBonus=Math.round(900*ratio*ratio);
-  var streakBonus=(state.streak-1)*10;
-  var gained=100+speedBonus+streakBonus;
-  var extra="";
-  if(state.streak%3===0 && state.streak<10){ gained+=50; extra=" 3연속 보너스 +50점!"; }
+  var gained=10; var extra=state.streak%3===0?" 3연속 보너스 코인 +2개!":"";
   state.score+=gained;
   updateStats();
   soundGood();
   var card=$("qCard"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
   var praise=pick(["정답이에요!","맞혔어요!","완벽해요!","그렇죠!","멋져요!"]);
-  $("fbMsg").textContent=praise+" +"+gained+"점 (기본 100 + 속도 보너스 "+speedBonus+(streakBonus?" + 연속 "+streakBonus:"")+")";
+  $("fbMsg").textContent=praise+" +10점 · 지금 "+state.score+"점 / 100점";
   $("fbMsg").className="msg good";
-  $("fbDetail").innerHTML=state.streak>=10?"10문제 연속 성공!":("연속 <b>"+state.streak+"문제</b>째 맞히는 중이에요."+extra)+
+  $("fbDetail").innerHTML=state.total>=10?"10문제 완료!":("연속 <b>"+state.streak+"문제</b>째 맞히는 중이에요."+extra)+
     (state.current.exp?"<br />"+state.current.exp:"");
   $("hintBtn").style.display="none"; $("hintText").textContent="";
-  if(state.streak>=10){ setTimeout(celebrate,700); }
+  if(state.total>=10){ setTimeout(celebrate,700); }
   else setTimeout(nextProblem,1600);
 }
 function onWrong(timeout){
@@ -1553,11 +1542,11 @@ function onWrong(timeout){
   var card=$("qCard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
   $("fbMsg").textContent=timeout?"시간이 다 됐어요 줴줴이야~ L을 가져가~~":"아쉬워요 줴줴이야~ L을 가져가~~";
   $("fbMsg").className="msg bad";
-  $("fbDetail").innerHTML="정답은 <b>"+state.current.correct+"</b>이에요. 연속 기록은 처음부터 다시 시작해요."+
+  $("fbDetail").innerHTML="정답은 <b>"+state.current.correct+"</b>이에요. 점수는 그대로예요. 다음 문제로 이어져요."+
     (state.current.exp?"<br />"+state.current.exp:"");
   $("hintBtn").style.display="none"; $("hintText").textContent="";
-  $("fbAction").innerHTML='<button type="button" class="next-btn" id="nextBtn">다음 문제 →</button>';
-  $("nextBtn").addEventListener("click",nextProblem);
+  $("fbAction").innerHTML='<button type="button" class="next-btn" id="nextBtn">'+(state.total>=10?"결과 보기":"다음 문제 →")+'</button>';
+  $("nextBtn").addEventListener("click",function(){if(state.total>=10)celebrate();else nextProblem();});
   $("nextBtn").focus();
 }
 function onTimeout(){
@@ -1568,7 +1557,7 @@ function onTimeout(){
 }
 function celebrate(){
   soundWin();
-  $("celebText").innerHTML=state.level.id+" 단계에서 10문제를 연속으로 맞혔어요. ⭐⭐⭐<br />지금 점수는 <b>"+fmt(state.score)+"점</b>, 맞힌 문제는 모두 "+state.correct+"문제예요.";
+  $("celebText").innerHTML=state.level.id+" 단계 10문제 중 <b>"+state.correct+"문제</b> 맞혔어요.<br />점수는 <b>"+state.score+"점</b> / 100점이에요.";
   $("overlay").classList.add("on");
   var colors=["#ff6b5e","#ffc93c","#2ec4a6","#3a86ff","#e5488c"];
   for(var i=0;i<60;i++){
@@ -1587,7 +1576,7 @@ $("backBtn").addEventListener("click",goHome);
 $("changeBtn").addEventListener("click",goHome);
 $("againBtn").addEventListener("click",function(){
   $("overlay").classList.remove("on");
-  state.streak=0; updateStats(); nextProblem();
+  state.streak=0; state.score=0; state.correct=0; state.total=0; updateStats(); nextProblem();
 });
 $("hintBtn").addEventListener("click",function(){
   $("hintText").textContent=state.current&&state.current.hint?state.current.hint:"선택지를 소리 내어 읽어보세요.";
@@ -1699,7 +1688,7 @@ function sbCount(filter){
     .then(function(r){ var cr=r.headers.get("content-range")||""; var n=Number(cr.split("/")[1]); return isNaN(n)?null:n; });
 }
 function recordBest(){
-  if(state.level&&state.score>state.bestScore){
+  if(state.level&&(state.total>=10||state.completed>=10)&&state.score>state.bestScore){
     state.bestScore=state.score;
     try{ localStorage.setItem(state.bestKey,String(state.bestScore)); }catch(e){}
     maybeSubmitScore();
@@ -1712,7 +1701,7 @@ function renderBanner(){
   var best=Math.max(state.bestScore||0,state.score||0);
   var nick=kkNickname();
   var nickLine=nick?'<button type="button" class="kk-nick-btn" onclick="askNickname(true)" aria-label="닉네임 바꾸기" title="닉네임 바꾸기">👤 <b>'+kkEsc(nick)+'</b> 님 <span aria-hidden="true">✏️</span></button>':'<button type="button" class="kk-nick-btn" onclick="askNickname(true)" aria-label="닉네임 정하기" title="닉네임 정하기">👤 닉네임 정하기 <span aria-hidden="true">✏️</span></button>';
-  var line1="🏆 내 최고점수 <b>"+fmt(best)+"점</b>";var rankLine="";
+  var line1=best>0?"🏆 내 최고점수 <b>"+fmt(best)+"점</b>":"🏆 내 최고점수 기록 없음";var rankLine="";
   var topLine="";
   if(state.level){
     var topLabel=kkTopLabelForId(state.level.id);
@@ -1727,21 +1716,21 @@ function renderBanner(){
   }
   var line2="";
   if(kkPractice()){
-    line2=kkChallenge()?"도전 모드예요. 점수는 1.2배지만 순위는 자기 학년 단계에서만 올라가요":"연습 모드예요. 순위는 자기 학년 단계에서만 올라가요";
+    line2=kkChallenge()?"도전 모드예요. 점수는 같고 코인 보너스가 붙어요. 순위는 자기 학년 단계에서만 올라가요":"연습 모드예요. 순위는 자기 학년 단계에서만 올라가요";
   }else if(state.rank && state.rankKey===kkRankKey()){
     rankLine="🎖️ <b>"+state.rank.rank+"위</b> / 전체 "+fmt(Math.max(state.rank.total,state.rank.rank))+"명";
     if(state.rank.nextScore!=null)
-      line2="⬆️ "+(state.rank.rank-1)+"위 "+kkEsc(state.rank.nextName)+"("+fmt(state.rank.nextScore)+"점)까지 <b>"+fmt(state.rank.nextScore-state.bestScore+1)+"점</b> 남았어요";
+      line2="⬆️ "+(state.rank.rank-1)+"위 "+kkEsc(state.rank.nextName)+"("+fmt(state.rank.nextScore)+"점)까지 <b>"+fmt(state.rank.nextScore-state.bestScore+10)+"점</b> 남았어요";
     else if(state.rank.total>1) line2="👑 현재 1등이에요. 기록을 지켜보세요!";
     else line2="👑 이 단계 첫 기록이에요!";
   }else if(!kkNickname()){
     line2='<button type="button" class="rank-btn" onclick="askNickname(true)">닉네임 정하고 내 순위 보기</button>';
   }else if(!state.bestScore){
-    line2="기록을 세우면 순위가 떠요";
+    line2="";
   }else{
     line2="순위 불러오는 중…";
   }
-  banner.innerHTML='<div class="kk-banner-col kk-banner-left"><span class="rank-main">'+line1+'</span>'+(rankLine?'<span class="rank-rank">'+rankLine+'</span>':"")+((topLine).replace("이 단원 1위","1위").replace("이 단계 1위","1위").replace(" · 내 기록이에요"," · 내 기록"))+'</div><div class="kk-banner-col kk-banner-right">'+nickLine+(window.kkCoinChipHTML?window.kkCoinChipHTML():"")+'</div><p class="kk-privacy-notice" style="margin:8px 0 12px;color:#555;font-size:14px;line-height:1.5">닉네임·학년·점수는 서버에 저장돼 순위표에 보여요. 실명은 쓰지 마세요. 보호자와 함께 정해주세요. 정하지 않으면 브라우저에만 저장돼요.</p>'+(line2&&line2.indexOf("닉네임 정하고")<0?'<div class="rank-line kk-banner-foot">'+line2+"</div>":"");
+  banner.innerHTML='<div class="kk-banner-col kk-banner-left"><span class="rank-main">'+line1+'</span>'+(rankLine?'<span class="rank-rank">'+rankLine+'</span>':"")+((topLine).replace("이 단원 1위","1위").replace("이 단계 1위","1위").replace(" · 내 기록이에요"," · 내 기록"))+'</div><div class="kk-banner-col kk-banner-right">'+nickLine+(window.kkCoinChipHTML?window.kkCoinChipHTML():"")+'</div>'+(line2&&line2.indexOf("닉네임 정하고")<0?'<div class="rank-line kk-banner-foot">'+line2+"</div>":"");
 }
 function kkBaseFilter(){
   var r=kkGradeRange();
@@ -1757,7 +1746,7 @@ function fetchTop(){
   state.topLoadingKey=key;
   var base="subject=eq."+KK_SUBJECT+"&level=eq."+encodeURIComponent(state.level.id)
     +"&unit=eq."+encodeURIComponent(kkUnit())+kkTopFilterForId(state.level.id);
-  return sbFetch("scores?select=nickname,score&"+base+"&order=score.desc&limit=1")
+  return sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc,updated_at.asc&limit=1")
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(state.topLoadingKey===key) state.topLoadingKey="";
@@ -1775,7 +1764,7 @@ function fetchTop(){
 var kkUnitTops=null;
 function kkUnitBestText(levelId,unit){
   var my=0;
-  try{ my=Number(localStorage.getItem("kk-best-"+KK_SUBJECT+"-"+levelId+"-"+unit))||0; }catch(e){}
+  try{ my=Number(localStorage.getItem("kk-best100-"+KK_SUBJECT+"-"+levelId+"-"+unit))||0; }catch(e){}
   var top=kkUnitTops?kkUnitTops[levelId+"|"+unit]:null;
   var parts=[];
   if(my>0) parts.push("🏆 내 최고 "+fmt(my)+"점");
@@ -1790,7 +1779,7 @@ function kkPaintUnitBests(){
   });
 }
 function kkFetchUnitTops(){
-  return sbFetch("scores?select=level,unit,nickname,score,player_grade&subject=eq."+KK_SUBJECT+"&order=score.desc&limit=1000")
+  return sbFetch("scores?select=level,unit,nickname,score,player_grade&subject=eq."+KK_SUBJECT+"&score=lte.100&updated_at=gte.2026-12-27&order=score.desc,streak.desc&limit=1000")
     .then(function(res){ return res.ok?res.json():null; })
     .then(function(rows){
       if(!rows) return;
@@ -1823,9 +1812,9 @@ function fetchRank(){
   var key=kkRankKey();
   var base=kkBaseFilter();
   return Promise.all([
-    sbCount(base+"&score=gt."+state.bestScore),
+    sbCount(base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore),
     sbCount(base),
-    sbFetch("scores?select=nickname,score&"+base+"&score=gt."+state.bestScore+"&order=score.asc&limit=1")
+    sbFetch("scores?select=nickname,score&"+base+"&score=lte.100&updated_at=gte.2026-12-27&score=gt."+state.bestScore+"&order=score.asc&limit=1")
       .then(function(res){ return res.ok?res.json():[]; })
   ]).then(function(res){
     if(kkRankKey()!==key) return;
@@ -1866,7 +1855,7 @@ function askNickname(manual,context){
   if(document.getElementById("nickModal")) return;
   var wrap=document.createElement("div");
   wrap.id="nickModal"; wrap.className="nick-modal";
-  wrap.innerHTML='<div class="nick-card"><div class="nick-title">닉네임을 정해주세요</div>'+
+  wrap.innerHTML='<div class="nick-card"><div class="nick-title">닉네임을 정해주세요</div><p class="kk-privacy-notice" style="margin:8px 0 12px;color:#555;font-size:14px;line-height:1.5">닉네임·학년·점수는 서버에 저장돼 순위표에 보여요. 실명은 쓰지 마세요. 보호자와 함께 정해주세요. 정하지 않으면 브라우저에만 저장돼요.</p>'+
     '<p>순위에 이 이름이 떠요. 로그인 없이 한 번만 정하면 돼요.</p>'+
     '<input id="nickInput" maxlength="12" autocomplete="off" />'+
     '<div class="nick-grade-label">내 학년</div><div class="nick-grades" id="nickGrades">'+
@@ -1948,7 +1937,7 @@ function askNickname(manual,context){
   if(q&&!document.getElementById("bestBanner")){
     var banner=document.createElement("div");
     banner.className="best-banner"; banner.id="bestBanner";
-    banner.innerHTML="🏆 최고점수 <b>0점</b>";
+    banner.innerHTML="🏆 최고점수 기록 없음";
     q.parentNode.insertBefore(banner,q);
   }
 })();
@@ -1960,7 +1949,7 @@ var kkFromHistory=false;
     if(!kkFromHistory) history.pushState({kkGame:true,level:id,unit:unit?(unit.name||unit):""},"","#"+id);
     kkFromHistory=false;
     origStart(id,unit);
-    state.bestKey="kk-best-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
+    state.bestKey="kk-best100-"+KK_SUBJECT+"-"+state.level.id+"-"+kkUnit();
     try{ state.bestScore=Number(localStorage.getItem(state.bestKey))||0; }catch(e){ state.bestScore=0; }
     state.rank=null; state.rankKey="";
     state.top=null; state.topKey=""; state.topLoaded=false; state.topError=false; state.topLoadingKey="";
@@ -1974,13 +1963,7 @@ var kkFromHistory=false;
     onCorrect=function(){
       var before=state.score;
       origCorrect();
-      if(kkChallenge()&&state.score>before){
-        var extra=Math.round((state.score-before)*0.2);
-        state.score+=extra;
-        var fb=document.getElementById("fbDetail");
-        if(fb) fb.innerHTML+=" 위 학년 도전 보너스 +"+extra+"점!";
-        updateStats();
-      }
+      if(kkChallenge()&&state.score>before){ if(window.kkCoinEarn)window.kkCoinEarn(1); var fb=document.getElementById("fbDetail"); if(fb) fb.innerHTML+=" 위 학년 도전 보너스 코인 +1개!"; }
     };
   }
   if(typeof onWrong==="function"){
@@ -1990,7 +1973,7 @@ var kkFromHistory=false;
       origWrong(timeout);
       state.score=0; state.correct=0;
       var fb=document.getElementById("fbDetail");
-      if(fb) fb.innerHTML+=" 이번 도전 <b>"+fmt(runScore)+"점</b>"+(isBest&&runScore>0?" 최고 기록이에요!":" (최고 "+fmt(state.bestScore)+"점)")+" 점수는 0점부터 다시 시작해요.";
+      if(fb) fb.innerHTML+=" 지금 <b>"+state.score+"점</b> · "+state.total+" / 10문제예요.";
       updateStats();
     };
   }
@@ -2027,9 +2010,7 @@ var kkFromHistory=false;
     },true);
   });
   var again=document.getElementById("againBtn");
-  if(again&&KK_SUBJECT!=="typing") again.addEventListener("click",function(){
-    state.score=0; state.correct=0; updateStats();
-  });
+  if(again&&KK_SUBJECT!=="typing") again.addEventListener("click",function(){ state.score=0; state.correct=0; state.total=0; state.streak=0; updateStats(); });
   window.addEventListener("popstate",function(e){
     var game=document.getElementById("game");
     if(e.state&&e.state.kkGame){
@@ -2083,12 +2064,6 @@ var kkFromHistory=false;
 .coin-box .coin-save{width:100%;margin-top:18px;background:#f5b301;color:#5c3d00;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-exchange{width:100%;margin-top:10px;background:#1249dc;color:#fff;border:0;border-radius:50px;padding:14px;font:900 18px Jua,'Pretendard Variable',sans-serif;cursor:pointer}
 .coin-box .coin-cancel{width:100%;margin-top:6px;background:none;border:0;padding:10px;font-weight:800;color:#6b7889;cursor:pointer;font-size:15px}
-html[data-kk-theme="dark"] .coin-card{background:linear-gradient(140deg,#3a2f10,#4a3a12);color:#ffe9a8}
-html[data-kk-theme="dark"] .coin-bal{color:#ffd244}
-html[data-kk-theme="dark"] .coin-goal{color:#f0d48a}
-html[data-kk-theme="dark"] .coin-note{color:#c9ab5e}
-html[data-kk-theme="dark"] .coin-box{background:#1b2748;color:#fff9e7}
-html[data-kk-theme="dark"] .coin-box input{background:#243258;color:#fff9e7;border-color:#3a4a7d}
 </style>
 <script>
 (function(){
@@ -2291,47 +2266,7 @@ body.kk-scroll-lock{overflow:hidden!important;overscroll-behavior:none;position:
 })();
 </script>
 <style>
-/* kk-time-theme 2026-12-27: 시간 기준 테마(07~19시 라이트/그 외 다크) — 기기 설정 무관.
-   기존 다크 변수가 뒤쪽 :root에 덮여 적용 안 되던 것을 밤에 실제로 적용하므로,
-   하드코딩 흰 카드·입력·노란 배너의 글자 대비를 남색 팔레트로 함께 맞춤 */
-html[data-kk-theme="light"]{color-scheme:light;background:#fffaf1}
-html[data-kk-theme="light"] body{color-scheme:light}
-html[data-kk-theme="dark"]{color-scheme:dark;background:#141b2c;
-  --good:#3ecf8e;--bad:#ff7a72;--coral:#ff8a7a;--mint:#3fd8b8;--blue:#6ea8ff}
-html[data-kk-theme="dark"] body{color-scheme:dark;
-  --accent:#1c9450;--soft:#1d3d2b;--banner:linear-gradient(110deg,#17452c,#1f613c)}
-html[data-kk-theme="dark"] header{border-bottom-color:#26334f}
-html[data-kk-theme="dark"] .sem-card,html[data-kk-theme="dark"] .q-card,
-html[data-kk-theme="dark"] .celebrate,html[data-kk-theme="dark"] .key,
-html[data-kk-theme="dark"] .choice:not(.right):not(.wrong),
-html[data-kk-theme="dark"] .stat,html[data-kk-theme="dark"] .grades button,
-html[data-kk-theme="dark"] .units-list,html[data-kk-theme="dark"] .examples,
-html[data-kk-theme="dark"] table,html[data-kk-theme="dark"] tbody,
-html[data-kk-theme="dark"] .speak-btn{background:var(--paper)}
-html[data-kk-theme="dark"] .grades button,html[data-kk-theme="dark"] .units-list,
-html[data-kk-theme="dark"] .examples{border-color:var(--line)}
-html[data-kk-theme="dark"] .best-banner{color:#22304a}
-html[data-kk-theme="dark"] .eyebrow{background:rgba(20,27,44,.55);color:#fff9e7}
-html[data-kk-theme="dark"] .switch{background:#1d2740}
-html[data-kk-theme="dark"] .switch a[aria-current]{background:#2a3a63;color:#cfe0ff}
-html[data-kk-theme="dark"] .termHead{background:#1a2438;color:#a9b6cf}
-html[data-kk-theme="dark"] .termHead a{color:#93b8ff}
-html[data-kk-theme="dark"] .unit{border-top-color:#26334f}
-html[data-kk-theme="dark"] .unit small{color:#8fa3c4}
-html[data-kk-theme="dark"] .lesson-row+.lesson-row,
-html[data-kk-theme="dark"] .sample+.sample{border-top-color:#26334f}
-html[data-kk-theme="dark"] .lesson a,html[data-kk-theme="dark"] .lesson summary,
-html[data-kk-theme="dark"] .lesson em,html[data-kk-theme="dark"] .pick em{color:#93b8ff}
-html[data-kk-theme="dark"] .lesson-row p,
-html[data-kk-theme="dark"] .solution p{color:var(--sub)}
-html[data-kk-theme="dark"] .choice.right{background:#173d2c;color:#5ee0a8;border-color:#1f9d6b}
-html[data-kk-theme="dark"] .choice.wrong{background:#47211f;color:#ff9d94;border-color:#e5484d}
-html[data-kk-theme="dark"] .trail select{background:var(--paper);border-color:var(--line);color:var(--ink)}
-html[data-kk-theme="dark"] .nick-card{background:var(--paper);color:var(--ink)}
-html[data-kk-theme="dark"] .nick-card input{background:#141b2c;color:var(--ink);border-color:var(--line)}
-html[data-kk-theme="dark"] .nick-grades button{background:#141b2c;color:var(--ink);border-color:var(--line)}
-html[data-kk-theme="dark"] .nick-grades button.sel{background:#24365e;color:#a9c6ff}
-html[data-kk-theme="dark"] .nick-btns button{background:#2a3a63;color:#eef2fb}
 </style>
+<!-- kk-score100 2026-12-27: 10문제 한 판 100점 만점 -->
 </body>
 </html>
