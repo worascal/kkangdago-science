@@ -1274,7 +1274,7 @@ function bankQuestions(bank){
   var out=[], pairs=bank.pairs;
   pairs.forEach(function(pair,idx){
     var term=pair[0], desc=pair[1];
-    var others=shuffle(pairs.filter(function(_,j){ return j!==idx; })).slice(0,3);
+    var others=[];shuffle(pairs.filter(function(_,j){ return j!==idx; })).forEach(function(p){if(others.length<3&&p[0]!==pair[0]&&p[1]!==pair[1]&&!others.some(function(o){return o[0]===p[0]||o[1]===p[1];}))others.push(p);});/*kk-choice-dedupe*/
     out.push(X(bank.label,"'"+term+"'에 대한 설명으로 알맞은 것은?","",desc,
       others.map(function(p){ return p[1]; }),
       bank.name+" 단원에서 배운 내용이에요. 용어의 뜻을 떠올려 보세요.",
@@ -1449,7 +1449,7 @@ function nextProblem(){
 /* kk-choice-reset 2026-12-27: 이전 선택 강조 잔류 방지 — 새 문제 렌더 시 hover 억제(마우스 이동 시 해제)+포커스 해제 */
 function kkChoiceReset(host){if(!host)return;host.classList.add("kk-no-hover");var ae=document.activeElement;if(ae&&ae!==document.body&&host.contains(ae)&&ae.blur)ae.blur();if(!host.__kkHoverGuard){host.__kkHoverGuard=true;host.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;host.classList.remove("kk-no-hover");});}}
 function renderChoices(p){
-  var options=shuffle([p.correct].concat(p.wrong));
+  var options=shuffle([p.correct].concat(p.wrong.filter(function(w,i,a){return w!==p.correct&&a.indexOf(w)===i;})));/*kk-choice-dedupe*/
   var long=options.some(function(o){ return o.length>18; });
   var host=$("choices");
   host.className="choices"+(long?" long":"");
@@ -2312,5 +2312,48 @@ body.kk-scroll-lock{overflow:hidden!important;overscroll-behavior:none;position:
   }).observe(document.body,{childList:true});
 })();
 </script>
+
+<script>
+/* kk-grade-focus: 진입 시 본인 학년 행으로 스크롤 */
+(function(){
+  function readGrade(){
+    var v="";
+    try{
+      var m=document.cookie.match(/(?:^|;\s*)kk-grade=([^;]*)/);
+      if(m) v=decodeURIComponent(m[1]);
+    }catch(e){}
+    if(!v){ try{ v=localStorage.getItem("kk-grade")||""; }catch(e){} }
+    var g=parseInt(v,10);
+    return (g>=1&&g<=6)?g:0; /* 성인(7)·미설정은 포커싱 없음 */
+  }
+  var grade=readGrade();
+  if(!grade) return;
+  if(location.hash) return; /* 게임/안내 앵커로 들어온 경우 건드리지 않음 */
+  var done=false, tries=0;
+  function focus(){
+    if(done) return;
+    if(window.scrollY>80){ done=true; return; } /* 이미 스크롤했으면 방해 안 함 */
+    var rows=document.querySelectorAll('#levels th[scope="row"]');
+    for(var i=0;i<rows.length;i++){
+      if(rows[i].textContent.trim()===grade+"학년"){
+        done=true;
+        var tr=rows[i].closest("tr")||rows[i];
+        tr.classList.add("kk-grade-focus-row");
+        var y=tr.getBoundingClientRect().top+window.scrollY-72;
+        window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+        setTimeout(function(){ tr.classList.remove("kk-grade-focus-row"); },2600);
+        return;
+      }
+    }
+    if(++tries<40) setTimeout(focus,100); /* 코딩·과학은 JS 렌더 대기 */
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(focus,250); });
+  else setTimeout(focus,250);
+})();
+</script>
+<style>
+.kk-grade-focus-row>th,.kk-grade-focus-row>td{background:#fff3c4!important;transition:background .6s}
+</style>
+
 </body>
 </html>
