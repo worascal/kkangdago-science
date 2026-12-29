@@ -1716,7 +1716,7 @@ function renderBanner(){
   }
   var line2="";
   if(kkPractice()){
-    line2=kkChallenge()?"도전 모드예요. 점수는 같고 코인 보너스가 붙어요. 순위는 자기 학년 단계에서만 올라가요":"연습 모드예요. 순위는 자기 학년 단계에서만 올라가요";
+    line2=kkChallenge()?"도전 모드예요. 점수는 같고 코인 보너스가 붙어요. 순위는 자기 학년 단계에서만 올라가요":"연습 모드예요. 코인은 절반만 쌓이고, 순위는 자기 학년 단계에서만 올라가요";
   }else if(state.rank && state.rankKey===kkRankKey()){
     rankLine="🎖️ <b>"+state.rank.rank+"위</b> / 전체 "+fmt(Math.max(state.rank.total,state.rank.rank))+"명";
     if(state.rank.nextScore!=null)
@@ -2125,10 +2125,11 @@ function sync(){
   },800);
 }
 function coinSubjectMult(){return /^(coding|science|history|typing|clock)\./.test(location.hostname)?0.5:1;}/*kk-coin-subject-half*/
+function coinBelowGradeMult(){var g=parseInt(storeGet("kk-grade"),10);var game=document.getElementById("game");if(!(g>=1&&g<=7)||!game||!game.classList.contains("on"))return 1;var lv=(typeof state!=="undefined"&&state)?state.level:null;var ug=lv?(lv.grade||parseInt(lv.id,10)):0;return (ug&&g>ug)?0.5:1;}/*kk-coin-below-grade*/
 function earn(n){
   n=Math.floor(n);if(n<=0)return 0;
   var room=dayCap()-todayEarned();if(room<=0)return 0;
-  var total=coinFrac()+n*coinMult()*coinSubjectMult(); /* 소수점 나머지는 kk-coin-frac에 누적해 다음 적립에 합산 */
+  var total=coinFrac()+n*coinMult()*coinSubjectMult()*coinBelowGradeMult(); /* 소수점 나머지는 kk-coin-frac에 누적해 다음 적립에 합산 */
   var whole=Math.floor(total+1e-9);
   storeSet("kk-coin-frac",(total-whole).toFixed(2));
   n=Math.min(whole,room);if(n<=0)return 0;
@@ -2153,7 +2154,7 @@ function openSettings(){
   var m=document.createElement("div");m.className="coin-modal";
   m.innerHTML='<div class="coin-box"><h3>🪙 깡코인 부모 설정</h3>'
     +'<p style="margin:0;color:#6b7889;font-weight:600;font-size:14px">목표를 정해두면 아이가 진행바를 보면서 모아요.</p>'
-    +'<p style="margin:8px 0 0;color:#6b7889;font-weight:600;font-size:14px">학년별 적립: 1~2학년 1.0배(하루 최대 200개) · 3~4학년 1.3배(260개) · 5~6학년·성인 1.6배(320개). 소수점은 모아뒀다 다음 적립에 더해요. 코딩·과학·한국사·끝말잇기·시계는 코인 절반이에요.</p>'
+    +'<p style="margin:8px 0 0;color:#6b7889;font-weight:600;font-size:14px">학년별 적립: 1~2학년 1.0배(하루 최대 200개) · 3~4학년 1.3배(260개) · 5~6학년·성인 1.6배(320개). 소수점은 모아뒀다 다음 적립에 더해요. 코딩·과학·한국사·끝말잇기·시계는 코인 절반이에요. 자기 학년보다 아래 단원은 코인 절반이에요.</p>'
     +'<label>목표 코인 (개)<input type="number" id="coinGoalCoins" min="10" step="10" value="'+g.coins+'"></label>'
     +'<button type="button" class="coin-save" id="coinSave">저장하기</button>'
     +(bal()>=g.coins?'<button type="button" class="coin-exchange" id="coinExchange">목표 달성 확인 · 코인 '+fmt(g.coins)+'개 차감</button>':"")
@@ -2433,6 +2434,15 @@ body.kk-scroll-lock{overflow:hidden!important;overscroll-behavior:none;position:
   .wc-word-card{padding:14px 12px!important;margin-bottom:8px!important}
   .wc-input-row input{padding:11px 8px!important;font-size:19px!important}
   .wc-input-row button{padding:11px 16px!important}
+}
+</style>
+<!-- kk-qfont-restore -->
+<style>
+/* kk-qfont-restore: 모바일 축소 CSS가 덮은 긴 문제 폰트 축소 복원 */
+@media (max-width:760px){
+  .q-text.long{font-size:clamp(21px,5vw,29px)!important;line-height:1.42!important}
+  .q-text.xlong{font-size:clamp(18px,4.5vw,25px)!important;line-height:1.5!important}
+  .q-text.xxlong{font-size:clamp(16px,4.1vw,21px)!important;line-height:1.58!important}
 }
 </style>
 </body>
