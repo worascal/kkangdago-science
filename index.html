@@ -1970,8 +1970,7 @@ var kkFromHistory=false;
     var origWrong=onWrong;
     onWrong=function(timeout){
       var runScore=state.score, isBest=recordBest();
-      origWrong(timeout);
-      state.score=0; state.correct=0;
+      origWrong(timeout); /*kk-wrong-keep-score: 틀려도 점수·맞힌 수 유지*/
       var fb=document.getElementById("fbDetail");
       if(fb) fb.innerHTML+=" 지금 <b>"+state.score+"점</b> · "+state.total+" / 10문제예요.";
       updateStats();
